@@ -1,0 +1,378 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .portfolio-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 120px 0 80px;
+        margin-top: 76px;
+    }
+    
+    .portfolio-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        height: 100%;
+    }
+    
+    .portfolio-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .portfolio-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 250px;
+    }
+    
+    .portfolio-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .portfolio-card:hover .portfolio-image-container img {
+        transform: scale(1.05);
+    }
+    
+    .portfolio-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(33, 37, 41, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .portfolio-card:hover .portfolio-overlay {
+        opacity: 1;
+    }
+    
+    .portfolio-icons {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .portfolio-icon {
+        width: 45px;
+        height: 45px;
+        background: #6366f1;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: background 0.3s ease, transform 0.3s ease;
+    }
+    
+    .portfolio-icon:hover {
+        background: #4f46e5;
+        transform: scale(1.1);
+    }
+    
+    .portfolio-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+    
+    .filter-buttons .btn {
+        border-radius: 30px;
+        margin: 0 5px;
+    }
+    
+    .filter-buttons .btn.active {
+        background-color: #6366f1;
+        color: white;
+    }
+    
+    .cta-portfolio {
+        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        color: white;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Portfolio Hero Section -->
+<section class="portfolio-hero">
+    <div class="container-full">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1 class="display-4 fw-bold mb-4">Our Creative Work</h1>
+                <p class="lead">Explore our portfolio of innovative web, software, and automation technology.     </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Filter -->
+<section class="py-4 bg-light">
+    <div class="container-full">
+        <div class="row">
+            <div class="col-12">
+                <div class="text-center">
+                    <div class="btn-group filter-buttons" role="group">
+                        <button type="button" class="btn btn-outline-primary active" data-filter="all">All Projects</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="web">Web Development</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="software">Software</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="automation">Automation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Grid -->
+<section class="py-5">
+    <div class="container-full">
+        <div class="row portfolio-container">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6 mb-4 portfolio-item" data-category="{{ project.category|default:'web' }}">
+                <div class="card portfolio-card h-100">
+                    <div class="portfolio-image-container">
+                        <img src="{{ project.img }}" alt="{{ project.title }}" class="card-img-top">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-icons">
+                                <a href="#" class="portfolio-icon view-details" data-bs-toggle="modal" data-bs-target="#projectModal" data-project-id="{{ forloop.counter }}">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ project.link }}" target="_blank" class="portfolio-icon">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="portfolio-tags">
+                            <span class="badge bg-primary">{{ project.category|default:"Web Development" }}</span>
+                        </div>
+                        <h3 class="card-title h5">{{ project.title }}</h3>
+                        <p class="card-text">{{ project.desc }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="#" class="btn btn-sm btn-outline-primary view-details-btn" data-bs-toggle="modal" data-bs-target="#projectModal" data-project-id="{{ forloop.counter }}">View Details <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Project Details Modal -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="projectModalLabel">Project Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="projectDetails">
+                <!-- Project details will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<section class="py-3">
+    <div class="container-full">
+        <div class="cta-portfolio p-5 text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-3">Have a Project in Mind?</h2>
+                    <p class="lead mb-4">Let's discuss how we can bring your ideas to life with our technology expertise.</p>
+                    <a href="{% url 'contact' %}" class="btn btn-light btn-lg">Start a Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll('.filter-buttons button');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = 1;
+                            item.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = 0;
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Sample project data
+        const projects = {
+            1: {
+                title: "Connect Portal",
+                category: "Web Development",
+                image: "{% static 'images/Portfolio/web-portfolio.png' %}",
+                description: "A fully responsive e-commerce website with payment integration and inventory management system built for a retail client.",
+                longDescription: "This project involved a user-friendly portal to create, submit, and track company filings with simple status updates so you always know what’s next. Automatic reminders, notifications, and an approval flow keep deadlines and document reviews on schedule. Easy document upload and recurring task generation for repeated filings — less paperwork, more peace of mind.",
+                features: [
+                    "Responsive design that works on all devices",
+                    "Simple user sign-up and secure login.",
+                    "Create and manage multiple companies/profiles from one account",
+                    "Fill and submit dynamic service forms (fields change based on your inputs)",
+                    "Upload, store, and preview supporting documents easily",
+                    "Track filing status in real time with clear progress labels (e.g., Draft, In Progress, Completed)",
+                    "Admin / accounting panel to view submissions and update statuses.",
+                    "Automatic reminders and notifications for upcoming due dates.",
+                    "Auto-generate recurring drafts for repeat filings (save time every period).",
+                    "Visual dashboard to monitor filings and deadlines at a glance.",
+                ],
+                technologies: ["Python", "Flask", "HTML5", "CSS3", "JavaScript", "MySQL", "AWS S3", "Bootstrap", "jQuery"],
+                client: "Fashion Retail Inc.",
+                date: "May 2025",
+                link: "https://connect.bkcprohub.com"
+            },
+            2: {
+                title: "Business Management Suite",
+                category: "Software",
+                image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Comprehensive business management software for SMEs with CRM, accounting, and inventory modules.",
+                longDescription: "This integrated business management solution was designed specifically for small to medium enterprises. It combines customer relationship management, accounting, inventory control, and HR functions into a single platform. The software helps businesses streamline operations and improve productivity with automated workflows and reporting.",
+                features: [
+                    "Customer relationship management (CRM) module",
+                    "Accounting and invoicing system",
+                    "Inventory management with stock alerts",
+                    "Employee management and payroll system",
+                    "Custom reporting and analytics dashboard"
+                ],
+                technologies: ["Python", "Django", "PostgreSQL", "React", "REST API", "Docker"],
+                client: "Various SMEs",
+                date: "March 2023",
+                link: "https://example.com"
+            },
+            3: {
+                title: "Manufacturing Process Automation",
+                category: "Automation",
+                image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "AI-powered automation system for manufacturing processes that increased efficiency by 45%.",
+                longDescription: "This custom automation solution was developed for a manufacturing client looking to optimize their production line. Using computer vision and machine learning algorithms, the system identifies inefficiencies and automatically adjusts processes in real-time. The result was a 45% increase in production efficiency and a 30% reduction in material waste.",
+                features: [
+                    "Real-time process monitoring with computer vision",
+                    "Predictive maintenance alerts",
+                    "Automated quality control checks",
+                    "Production analytics dashboard",
+                    "Integration with existing ERP systems"
+                ],
+                technologies: ["Python", "OpenCV", "TensorFlow", "IoT Sensors", "Cloud Computing", "REST API"],
+                client: "Precision Manufacturing Co.",
+                date: "June 2023",
+                link: "https://example.com"
+            }
+        };
+        
+        // Project details modal
+        const viewDetailsButtons = document.querySelectorAll('.view-details, .view-details-btn');
+        
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const projectId = this.getAttribute('data-project-id');
+                const project = projects[projectId];
+                
+                if (project) {
+                    const projectDetails = document.getElementById('projectDetails');
+                    
+                    // Create HTML for project details
+                    projectDetails.innerHTML = `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="${project.image}" alt="${project.title}" class="img-fluid rounded-3 mb-4">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-primary">${project.category}</span>
+                                    <span class="text-muted">${project.date}</span>
+                                </div>
+                                <h3>${project.title}</h3>
+                                <p>${project.longDescription}</p>
+                                
+                                <h5>Key Features</h5>
+                                <ul class="list-unstyled">
+                                    ${project.features.map(feature => `<li class="mb-2"><i class="fas fa-check text-success me-2"></i> ${feature}</li>`).join('')}
+                                </ul>
+                                
+                                <h5>Technologies Used</h5>
+                                <div class="d-flex flex-wrap gap-2 mb-4">
+                                    ${project.technologies.map(tech => `<span class="badge bg-secondary">${tech}</span>`).join('')}
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    <a href="${project.link}" target="_blank" class="btn btn-primary">View Live Project</a>
+                                    <a href="{% url 'contact' %}" class="btn btn-outline-primary">Request Similar Project</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        });
+        
+        // Initialize animations
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            gsap.utils.toArray('.portfolio-item').forEach((item, i) => {
+                gsap.fromTo(item, 
+                    { autoAlpha: 0, y: 50 },
+                    {
+                        duration: 0.8,
+                        autoAlpha: 1,
+                        y: 0,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: item,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        },
+                        delay: i * 0.1
+                    }
+                );
+            });
+        }
+    });
+</script>
+{% endblock %}

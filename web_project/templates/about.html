@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 120px 0 80px;
+        margin-top: 76px;
+    }
+    
+    .vision-mission-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        height: 100%;
+    }
+    
+    .vision-mission-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .value-box {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .value-box:hover {
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transform: translateY(-5px);
+    }
+    
+    .value-icon {
+        font-size: 2.5rem;
+        color: #6366f1;
+        margin-bottom: 1rem;
+        background: rgba(99, 102, 241, 0.1);
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        margin: 0 auto 1.5rem;
+    }
+    
+    .team-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        height: 100%;
+    }
+    
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Fix for team image alignment */
+    .team-img-container {
+        height: 600px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8f9fa;
+    }
+    
+    .team-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    /* Ensuring equal card height */
+    .team-card .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="about-hero">
+    <div class="container-full">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <h1 class="display-4 fw-bold mb-4">About SynergyTec</h1>
+                <p class="lead">We are a team driven by one mission: to make technology work for businesses, not the other way around</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Story -->
+<section class="py-3">
+    <div class="container-full py-3">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Our Story</h2>
+                <p class="mb-4">Every big idea starts with a small spark. Our journey began with a passion for solving real business challenges through technology. From building simple web applications and desktop tools to exploring the power of AI and automation, we realized one thing: businesses need practical, reliable, and intelligent solutions to keep up with today's fast-paced world.</p>
+                <p class="mb-4">Over time, we have transformed projects that once took hours of manual effort into automated workflows that run in minutes. We have created scalable websites, built custom software, and designed AI solutions that help businesses make smarter decisions.</p>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Our Team" class="img-fluid rounded-3 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission and Vision -->
+<section class="py-3 bg-light">
+    <div class="container-full py-3">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="vision-mission-card h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="value-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="card-title fw-bold">Our Vision</h3>
+                        <p class="card-text">To become a trusted global partner for businesses by delivering smart, scalable, and innovative technology solutions that simplify work, unlock opportunities, and accelerate growth</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="vision-mission-card h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="value-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="card-title fw-bold">Our Mission</h3>
+                        <p class="card-text">To integrate AI and data solutions that transform raw information into meaningful insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="py-3">
+    <div class="container-full py-3">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">Our Values</h2>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="value-box">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h5>Innovation</h5>
+                    <p>We constantly explore new technologies and approaches to deliver cutting-edge solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="value-box">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5>Collaboration</h5>
+                    <p>We work closely with our clients to understand their needs and deliver tailored solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="value-box">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h5>Excellence</h5>
+                    <p>We are committed to delivering the highest quality solutions that exceed expectations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="py-3 bg-light">
+    <div class="container-full py-3">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">Meet the Founders</h2>
+            </div>
+            <div class="col-md-4 mb-4 mx-auto">
+                <div class="team-card">
+                    <div class="team-img-container">
+                        <img src="{% static 'images/team/syngerypich1jpg.jpg' %}" class="team-img" alt="Hardik Makwana">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Hardik Makwana</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 mx-auto">
+                <div class="team-card">
+                    <div class="team-img-container">
+                        <img src="{% static 'images/team/syngerypicme11.jpg' %}" class="team-img" alt="Meshva Patel">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Meshva Patel</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
